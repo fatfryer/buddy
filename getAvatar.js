@@ -8,12 +8,12 @@ const headSize = 0.2
 const density = 0.1;
 
 async function getAvatar(RAPIER, world) {
-    const head = getBall(RAPIER, world, headSize);
-    const body = getBall(RAPIER, world, bodySize);
-    const leftArm = getBall(RAPIER, world, memberSize);
-    const rightArm = getBall(RAPIER, world, memberSize);
-    const leftLeg = getBall(RAPIER, world, memberSize);
-    const rightLeg = getBall(RAPIER, world, memberSize);
+    const head = await getBall(RAPIER, world, headSize);
+    const body = await getBall(RAPIER, world, bodySize);
+    const leftArm = await getBall(RAPIER, world, memberSize);
+    const rightArm = await getBall(RAPIER, world, memberSize);
+    const leftLeg = await getBall(RAPIER, world, memberSize);
+    const rightLeg = await getBall(RAPIER, world, memberSize);
 
     // Initial positions (adjust as needed)
     head.rigid.setTranslation([0, bodySize + headSize, 0]);
@@ -61,14 +61,14 @@ async function getAvatar(RAPIER, world) {
   };
 }
 
-function getBall(RAPIER, world, bodySize) {
+async function getBall(RAPIER, world, bodySize) {
     let rigidBodyDesc = RAPIER.RigidBodyDesc.dynamic()
     let rigid = world.createRigidBody(rigidBodyDesc)
 
     let colliderDesc = RAPIER.ColliderDesc.ball(bodySize). setDensity(density);
     world.createCollider(colliderDesc, rigid);
 
-    const geometry = new THREE.SphereGeometry(bodySize, 1);
+    const geometry = new THREE.SphereGeometry(bodySize, 30, 15);
     const material = new THREE.MeshStandardMaterial({
         color: 0x00ff00,
         flatShading: true
@@ -86,4 +86,4 @@ function getBall(RAPIER, world, bodySize) {
     return { mesh, rigid, update };
 }
 
-export { getAvatar };
+export { getAvatar, getBall };
