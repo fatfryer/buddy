@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import RAPIER from 'https://cdn.skypack.dev/@dimforge/rapier3d-compat';
-import { getAvatar, getBall } from './getAvatar';
+import { getAvatar, getBall, getBallTest } from './getAvatar';
 
 import {Pane} from 'https://cdn.jsdelivr.net/npm/tweakpane@4.0.5/dist/tweakpane.min.js';
 
@@ -49,17 +49,25 @@ async function main() {
 
   const avatar = await getAvatar(RAPIER, world);
 
-  scene.add(avatar.head.mesh);
-  scene.add(avatar.body.mesh);
-  scene.add(avatar.leftArm.mesh);
-  scene.add(avatar.rightArm.mesh);
-  scene.add(avatar.leftLeg.mesh);
-  scene.add(avatar.rightLeg.mesh);
+  console.log("hi")
+  console.log(avatar);
+  console.log("some hi")
+  console.log(avatar.head);
+
+  // scene.add(avatar.head.mesh);
+  // scene.add(avatar.body.mesh);
+  // scene.add(avatar.leftArm.mesh);
+  // scene.add(avatar.rightArm.mesh);
+  // scene.add(avatar.leftLeg.mesh);
+  // scene.add(avatar.rightLeg.mesh);
 
   renderer.render( scene, camera );
 
-  const ball = await getBall(RAPIER, world, 2);
-  scene.add(ball.mesh)
+  // const ball = await getBall(RAPIER, world, 2);
+  // scene.add(ball.mesh)
+
+  const balltest = await getBallTest(RAPIER, world);
+  scene.add(balltest.mesh)
 
 
   // messing around with pane stuff
@@ -88,7 +96,8 @@ async function main() {
 
     world.step()
     // avatar.update();
-    ball.update();
+    // ball.update();
+    balltest.update();
   
     ctrls.update();
     renderDebugView();
