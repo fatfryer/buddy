@@ -84,6 +84,7 @@ async function getAvatar(RAPIER, world) {
 
 async function getBall(RAPIER, world, bodySize) {
     let rigidBodyDesc = RAPIER.RigidBodyDesc.dynamic()
+    
     let rigid = world.createRigidBody(rigidBodyDesc)
 
     let colliderDesc = RAPIER.ColliderDesc.ball(bodySize). setDensity(density);
@@ -111,10 +112,10 @@ async function getBallTest(RAPIER, world){
   let ball = await getBall(RAPIER, world, 5);
 
    // Initial positions (adjust as needed)
-   ball.rigid.setTranslation([0, bodySize + headSize, 0]);
+  //  ball.rigid.setTranslation([0, bodySize + headSize, 0]);
  
-   // Translate meshes to match rigid body positions
-   ball.mesh.position.set(0, bodySize + headSize, 0);
+  //  // Translate meshes to match rigid body positions
+  //  ball.mesh.position.set(0, bodySize + headSize, 0);
 
    console.log("ballrigid test")
    console.log(ball.rigid);
