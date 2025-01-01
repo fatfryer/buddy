@@ -1,9 +1,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import RAPIER from 'https://cdn.skypack.dev/@dimforge/rapier3d-compat';
-import { getAvatar, getBall, getBallTest } from './getAvatar';
+import { getAvatar, getBall, getBallTest, Avatar } from './getAvatar';
 
 import {Pane} from 'https://cdn.jsdelivr.net/npm/tweakpane@4.0.5/dist/tweakpane.min.js';
+import { RapierPhysics } from 'three/examples/jsm/Addons.js';
 
 
 // init physics
@@ -59,18 +60,29 @@ async function main() {
 
   //////
 
-  let aball = await getBall(RAPIER, world, 1, 4.0, 0.0, 0.0);
-  let ball = await getBall(RAPIER, world, 2, 10.0, 0.0, 0.0);
+  let aball = await getBall(RAPIER, world, 2, 0.0, 15.0, 0.0);
+  let ball = await getBall(RAPIER, world, 5, 0.0, 8.0, 0.0);
+  let leftArm = await getBall(RAPIER, world, 1.2, -6.0, 10.0, 0.0);
+  let rightArm = await getBall(RAPIER, world, 1.2, 6.0, 10.0, 0.0);
+  let leftLeg = await getBall(RAPIER, world, 1.2, -4.0, 3.0, 0.0);
+  let rightLeg = await getBall(RAPIER, world, 1.2, 4.0, 3.0, 0.0);
+
 
   scene.add(aball.mesh);
   scene.add(ball.mesh);
+  scene.add(leftArm.mesh);
+  scene.add(rightArm.mesh)
+  scene.add(leftLeg.mesh);
+  scene.add(rightLeg.mesh);
 
-  let params = RAPIER.JointData.spherical(
-    { x: 2, y: 0, z: 0 },
-    { x: -2, y: 0, z: 0 });
-  let joint = world.createImpulseJoint(params, aball.rigid, ball.rigid, true);
+  // let params = RAPIER.JointData.spherical(
+  //   { x: 2, y: 0, z: 0 },
+  //   { x: 2, y: 0, z: 0 });
+  // let joint = world.createImpulseJoint(params, aball.rigid, ball.rigid, true);
 
   // console.log(joint);
+
+  // const avatar = new Avatar(RAPIER, world);
 
 
 
@@ -118,6 +130,10 @@ async function main() {
     // balltest.update();
     ball.update();
     aball.update();
+    leftArm.update();
+    rightArm.update();
+    leftLeg.update();
+    rightLeg.update();
   
     ctrls.update();
     renderDebugView();

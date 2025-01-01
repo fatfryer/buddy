@@ -1,38 +1,135 @@
 import * as THREE from "three";
 
 const sceneMiddle = new THREE.Vector3(0, 0, 0);
-const bodySize = 0.5;
-const memberSize = 0.1;
-const headSize = 0.2
+const bodySize = 5;
+const memberSize = 1;
+const headSize = 2
+
+// interface AvatarParams {
+
+//   head: {
+//     size: number;
+//     x: number;
+//     y: number;
+//     z: number;
+//   };
+
+//   body: {
+//     size: number;
+//     x: number;
+//     y: number;
+//     z: number;
+//   };
+
+//   leftArm: {
+//     size: number;
+//     x: number;
+//     y: number;
+//     z: number;
+//   };
+
+//   rightArm: {
+//     size: number;
+//     x: number;
+//     y: number;
+//     z: number;
+//   };
+
+//   leftLeg: {
+//     size: number;
+//     x: number;
+//     y: number;
+//     z: number;
+//   };
+
+//   rightLeg: {
+//     size: number;
+//     x: number;
+//     y: number;
+//     z: number;
+//   };
+// }
+
+// class Avatar {
+//   headParams;
+//   bodyParams;
+//   leftArmParams;
+//   rightArmParams;
+//   leftLegParams;
+//   rightLegParams;
+
+//   head;
+//   body;
+//   leftArm;
+//   rightArm;
+//   leftLeg;
+//   rightLeg;
+
+//   headJoint;
+//   leftArmJoint;
+//   rightArmJoint;
+//   leftLegJoint;
+//   rightLegJoint;
+
+//   constructor(RAPIER, world, avatarParams: AvatarParams) {
+//     this.headParams = avatarParams.head;
+//     this.bodyParams = avatarParams.body;
+//     this.leftArmParams = avatarParams.leftArm;
+//     this.rightArmParams = avatarParams.rightArm;
+//     this.leftLegParams = avatarParams.leftLeg;
+//     this.rightLegParams = avatarParams.rightLeg;
+
+//     this.initBalls(RAPIER, world);
+
+
+//     this.headJoint = RAPIER.JointData.spherical({ x: 0.0, y: -this.headParams.size, z: 0.0 }, { x: 0.0, y: bodySize, z: 0.0 });
+//   };
+
+//   initBalls(RAPIER, world) {
+
+//     this.head = getBall(RAPIER, world, this.headParams.size, this.headParams.x, this.headParams.y, this.headParams.z);
+//     this.body = getBall(RAPIER, world, this.bodyParams.size, this.bodyParams.x, this.bodyParams.y, this.bodyParams.z);
+//     this.leftArm = getBall(RAPIER, world, this.leftArmParams.size, this.leftArmParams.x, this.leftArmParams.y, this.leftArmParams.z);
+//     this.rightArm = getBall(RAPIER, world, this.rightArmParams.size, this.rightArmParams.x, this.rightArmParams.y, this.rightArmParams.z);
+//     this.leftLeg = getBall(RAPIER, world, this.leftLegParams.size, this.leftLegParams.x, this.leftLegParams.y, this.leftLegParams.z);
+//     this.rightLeg = getBall(RAPIER, world, this.rightLegParams.size, this.rightLegParams.x, this.rightLegParams.y, this.rightLegParams.z);
+//   }
+
+//  update() {
+//     this.head.update();
+//     this.body.update();
+//     this.leftArm.update();
+//     this.rightArm.update();
+//     this.leftLeg.update();
+//     this.rightLeg.update();
+
+//     // // Synchronize mesh positions with rigid body positions
+//     // this.head.mesh.position.copy(this.head.rigid.translation());
+//     // this.body.mesh.position.copy(this.body.rigid.translation());
+//     // this.leftArm.mesh.position.copy(this.leftArm.rigid.translation());
+//     // this.rightArm.mesh.position.copy(this.rightArm.rigid.translation());
+//     // this.leftLeg.mesh.position.copy(this.leftLeg.rigid.translation());
+//     // this.rightLeg.mesh.position.copy(this.rightLeg.rigid.translation());
+    
+//   }
+
+// }
 
 async function getAvatar(RAPIER, world) {
-  const head = await getBall(RAPIER, world, headSize);
-  const body = await getBall(RAPIER, world, bodySize);
-  const leftArm = await getBall(RAPIER, world, memberSize);
-  const rightArm = await getBall(RAPIER, world, memberSize);
-  const leftLeg = await getBall(RAPIER, world, memberSize);
-  const rightLeg = await getBall(RAPIER, world, memberSize);
+  const head = await getBall(RAPIER, world, headSize, 0, 15, 0);
+  const body = await getBall(RAPIER, world, bodySize, 0, 5, 0);
+  const leftArm = await getBall(RAPIER, world, memberSize, 0, 0, 0);
+  const rightArm = await getBall(RAPIER, world, memberSize, 0, 0, 0);
+  const leftLeg = await getBall(RAPIER, world, memberSize, 0, 0, 0);
+  const rightLeg = await getBall(RAPIER, world, memberSize, 0, 0, 0);
 
-  // offsets
-  let xOff = 0.5;
-  let yoff = 0.5;
-  let zoff = 0;
-
-  // Initial positions (adjust as needed)
-  head.rigid.setTranslation([0, bodySize + headSize, 0]);
-  body.rigid.setTranslation([0, bodySize / 2, 0]);
-  leftArm.rigid.setTranslation([-bodySize / 2, bodySize / 2, 0]);
-  rightArm.rigid.setTranslation([bodySize / 2, bodySize / 2, 0]);
-  leftLeg.rigid.setTranslation([-bodySize / 4, 0, 0]);
-  rightLeg.rigid.setTranslation([bodySize / 4, 0, 0]);
-
-  // Translate meshes to match rigid body positions
-  head.mesh.position.set(0, bodySize + headSize, 0);
-  body.mesh.position.set(0, bodySize / 2, 0);
-  leftArm.mesh.position.set(-bodySize / 2, bodySize / 2, 0);
-  rightArm.mesh.position.set(bodySize / 2, bodySize / 2, 0);
-  leftLeg.mesh.position.set(-bodySize / 4, 0, 0);
-  rightLeg.mesh.position.set(bodySize / 4, 0, 0);
+  // // Translate meshes to match rigid body positions
+  // head.mesh.position.set(0, bodySize + headSize, 0);
+  // body.mesh.position.set(0, bodySize / 2, 0);
+  // leftArm.mesh.position.set(-bodySize / 2, bodySize / 2, 0);
+  // rightArm.mesh.position.set(bodySize / 2, bodySize / 2, 0);
+  // leftLeg.mesh.position.set(-bodySize / 4, 0, 0);
+  // rightLeg.mesh.position.set(bodySize / 4, 0, 0);
 
   // Create joints
   let headJointParams = RAPIER.JointData.spherical({ x: 0.0, y: 0.0, z: 0.0 }, { x: 0.0, y: bodySize, z: 0.0 });
