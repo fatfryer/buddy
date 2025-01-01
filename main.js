@@ -47,19 +47,34 @@ async function main() {
   floor.position.set(0.0, -6, 0.0);
   scene.add(floor);
 
-  const avatar = await getAvatar(RAPIER, world);
+  // const avatar = await getAvatar(RAPIER, world);
 
-  console.log("hi")
-  console.log(avatar);
-  console.log("some hi")
-  console.log(avatar.head);
 
-  // scene.add(avatar.head.mesh);
-  // scene.add(avatar.body.mesh);
-  scene.add(avatar.leftArm.mesh);
-  scene.add(avatar.rightArm.mesh);
-  scene.add(avatar.leftLeg.mesh);
-  scene.add(avatar.rightLeg.mesh);
+  // // scene.add(avatar.head.mesh);
+  // // scene.add(avatar.body.mesh);
+  // scene.add(avatar.leftArm.mesh);
+  // scene.add(avatar.rightArm.mesh);
+  // scene.add(avatar.leftLeg.mesh);
+  // scene.add(avatar.rightLeg.mesh);
+
+  //////
+
+  let aball = await getBall(RAPIER, world, 2, 4.0, 0.0, 0.0);
+  let ball = await getBall(RAPIER, world, 2, 10.0, 0.0, 0.0);
+
+  scene.add(aball.mesh);
+  scene.add(ball.mesh);
+
+  let params = RAPIER.JointData.spherical(
+    { x: aball.x + 2, y: aball.y, z: aball.z },
+    { x: ball.x - 2, y: ball.y, z: ball.z });
+  let joint = world.createImpulseJoint(params, aball.rigid, ball.rigid, true);
+
+  // console.log(joint);
+
+
+
+  /////
 
   renderer.render( scene, camera );
 
@@ -98,6 +113,8 @@ async function main() {
     // avatar.update();
     // ball.update();
     // balltest.update();
+    ball.update();
+    aball.update();
   
     ctrls.update();
     renderDebugView();

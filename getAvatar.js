@@ -5,8 +5,6 @@ const bodySize = 0.5;
 const memberSize = 0.1;
 const headSize = 0.2
 
-const density = 0.1;
-
 async function getAvatar(RAPIER, world) {
   const head = await getBall(RAPIER, world, headSize);
   const body = await getBall(RAPIER, world, bodySize);
@@ -82,12 +80,13 @@ async function getAvatar(RAPIER, world) {
   };
 }
 
-async function getBall(RAPIER, world, bodySize) {
+async function getBall(RAPIER, world, bodySize, x, y, z, density = 0.1) {
     let rigidBodyDesc = RAPIER.RigidBodyDesc.dynamic()
+    .setTranslation(x, y, z);
     
     let rigid = world.createRigidBody(rigidBodyDesc)
 
-    let colliderDesc = RAPIER.ColliderDesc.ball(bodySize). setDensity(density);
+    let colliderDesc = RAPIER.ColliderDesc.ball(bodySize).setDensity(density);
     world.createCollider(colliderDesc, rigid);
 
     const geometry = new THREE.SphereGeometry(bodySize, 30, 15);
