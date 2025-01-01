@@ -59,15 +59,15 @@ async function main() {
 
   //////
 
-  let aball = await getBall(RAPIER, world, 2, 4.0, 0.0, 0.0);
+  let aball = await getBall(RAPIER, world, 1, 4.0, 0.0, 0.0);
   let ball = await getBall(RAPIER, world, 2, 10.0, 0.0, 0.0);
 
   scene.add(aball.mesh);
   scene.add(ball.mesh);
 
   let params = RAPIER.JointData.spherical(
-    { x: aball.x + 2, y: aball.y, z: aball.z },
-    { x: ball.x - 2, y: ball.y, z: ball.z });
+    { x: 2, y: 0, z: 0 },
+    { x: -2, y: 0, z: 0 });
   let joint = world.createImpulseJoint(params, aball.rigid, ball.rigid, true);
 
   // console.log(joint);
@@ -104,12 +104,15 @@ async function main() {
     pointsGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
 
   }
+  const sceneMiddle = new THREE.Vector3(0, 0, 0);
+  
 
   function animate() {
     requestAnimationFrame(animate)
 
 
     world.step()
+
     // avatar.update();
     // ball.update();
     // balltest.update();
