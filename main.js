@@ -1,10 +1,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
-import RAPIER from 'https://cdn.skypack.dev/@dimforge/rapier3d-compat';
-import { getAvatar, getBall, getBallTest, Avatar } from './getAvatar';
+import RAPIER from '@dimforge/rapier3d-compat';
+import { getAvatar, getBall, getBallTest } from './getAvatar';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
-import {Pane} from 'https://cdn.jsdelivr.net/npm/tweakpane@4.0.5/dist/tweakpane.min.js';
-import { RapierPhysics } from 'three/examples/jsm/Addons.js';
+import {Pane} from 'tweakpane';
 
 
 // init physics
@@ -50,6 +50,11 @@ async function main() {
 
   // const avatar = await getAvatar(RAPIER, world);
 
+  const loader = new GLTFLoader();
+  loader.load('./models/nuke.glb', (gltf) => {
+    scene.add(gltf.scene);
+  })
+
 
   // // scene.add(avatar.head.mesh);
   // // scene.add(avatar.body.mesh);
@@ -57,6 +62,7 @@ async function main() {
   // scene.add(avatar.rightArm.mesh);
   // scene.add(avatar.leftLeg.mesh);
   // scene.add(avatar.rightLeg.mesh);
+
 
   //////
 
