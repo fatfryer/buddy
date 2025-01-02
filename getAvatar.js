@@ -187,6 +187,7 @@ async function getBall(RAPIER, world, bodySize, x, y, z, density = 0.1) {
     world.createCollider(colliderDesc, rigid);
 
     const geometry = new THREE.SphereGeometry(bodySize, 30, 15);
+    
     const material = new THREE.MeshStandardMaterial({
         color: 0x00ff00,
         flatShading: true

@@ -5,6 +5,7 @@ import { getAvatar, getBall, getBallTest } from './getAvatar';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 import {Pane} from 'tweakpane';
+import { texture } from 'three/tsl';
 
 
 // init physics
@@ -66,6 +67,13 @@ async function main() {
 
   //////
 
+<<<<<<< HEAD
+=======
+  const texture = new THREE.TextureLoader().load('./textures/uvgrid01.png');
+  const material = new THREE.MeshStandardMaterial({
+    map:texture,
+  });
+>>>>>>> c7ea301 (we have a jointed avatar, just the joints are in the relative positions. and I'm trying to add a picture texture on it but it's breaking the render)
   let aball = await getBall(RAPIER, world, 2, 0.0, 15.0, 0.0);
   let ball = await getBall(RAPIER, world, 5, 0.0, 8.0, 0.0);
   let leftArm = await getBall(RAPIER, world, 1.2, -6.0, 10.0, 0.0);
@@ -81,10 +89,31 @@ async function main() {
   scene.add(leftLeg.mesh);
   scene.add(rightLeg.mesh);
 
-  // let params = RAPIER.JointData.spherical(
-  //   { x: 2, y: 0, z: 0 },
-  //   { x: 2, y: 0, z: 0 });
-  // let joint = world.createImpulseJoint(params, aball.rigid, ball.rigid, true);
+  let params = RAPIER.JointData.spherical(
+    { x: 0, y: -2, z: 0 },
+    { x: 0, y: 5, z: 0 });
+  let joint = world.createImpulseJoint(params, aball.rigid, ball.rigid, true);
+
+  let paramsleftArm = RAPIER.JointData.spherical(
+    { x: 6, y: -2, z: 0 },   // anchor on body (left side)
+    { x: 0, y: 0, z: 0 }     // anchor on arm
+);
+  let jointleftArm = world.createImpulseJoint(params, ball.rigid, leftArm.rigid, true);
+
+  let paramsRightArm = RAPIER.JointData.spherical(
+    { x: 0, y: 0, z: 0 },
+    { x: 0, y: 0, z: 0 });
+  let jointRightArm = world.createImpulseJoint(params, ball.rigid, rightArm.rigid, true);
+
+  let paramsLeftLeg = RAPIER.JointData.spherical(
+    { x: 0, y: 0, z: 0 },
+    { x: 2, y: 0, z: 0 });
+  let jointLeftLeg = world.createImpulseJoint(params, leftLeg.rigid, ball.rigid, true);
+
+  let paramsRightLeg = RAPIER.JointData.spherical(
+    { x: 5, y: 5, z: 0 },
+    { x: -2, y: 0, z: 0 });
+  let jointRightLeg = world.createImpulseJoint(params, rightLeg.rigid, ball.rigid, true);
 
   // console.log(joint);
 
