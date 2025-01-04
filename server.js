@@ -4,7 +4,7 @@ const app = express();
 
 const PORT = process.env.PORT || 3000;
 
-app.use(expree.static(join(__dirname, 'dist')));
+app.use(express.static(join(__dirname, 'dist')));
 
 app.get('*', (req, res) => {
   res.sendFile(join(__dirname, 'dist', 'index.html'));
