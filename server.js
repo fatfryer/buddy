@@ -1,8 +1,13 @@
 import express from 'express';
-import { join } from 'path';
-const app = express();
+import { fileURLToPath } from 'url';
+import { dirname, join } from 'path';
 
+const app = express();
 const PORT = process.env.PORT || 3000;
+
+// Get dirname equivalent in ES modules
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
 app.use(express.static(join(__dirname, 'dist')));
 
