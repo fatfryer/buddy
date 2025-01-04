@@ -67,13 +67,14 @@ async function main() {
 
   //////
 
-<<<<<<< HEAD
-=======
-  const texture = new THREE.TextureLoader().load('./textures/uvgrid01.png');
-  const material = new THREE.MeshStandardMaterial({
-    map:texture,
-  });
->>>>>>> c7ea301 (we have a jointed avatar, just the joints are in the relative positions. and I'm trying to add a picture texture on it but it's breaking the render)
+
+  // for adding some texture on the ball
+  // const texture = new THREE.TextureLoader().load('./textures/uvgrid01.png');
+  // const material = new THREE.MeshStandardMaterial({
+  //   map:texture,
+  // });
+
+
   let aball = await getBall(RAPIER, world, 2, 0.0, 15.0, 0.0);
   let ball = await getBall(RAPIER, world, 5, 0.0, 8.0, 0.0);
   let leftArm = await getBall(RAPIER, world, 1.2, -6.0, 10.0, 0.0);
