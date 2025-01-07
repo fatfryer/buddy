@@ -78,7 +78,6 @@ class Avatar {
 //     }
 
   constructor(RAPIER, world, avatarParams, scene) {
-    console.log("entering avatar constructor")
     this.headParams = avatarParams.head;
     this.bodyParams = avatarParams.body;
     this.leftArmParams = avatarParams.leftArm;
@@ -166,10 +165,12 @@ async function getBall(RAPIER, world, bodySize, x, y, z, density = 0.1) {
     world.createCollider(colliderDesc, rigid);
 
     const geometry = new THREE.SphereGeometry(bodySize, 30, 15);
+
+    const TextureLoader = new THREE.TextureLoader();
+    const texture = TextureLoader.load('./textures/wazowski.png');
     
     const material = new THREE.MeshStandardMaterial({
-        color: 0x00ff00,
-        flatShading: true
+        map: texture,
     })
     const mesh = new THREE.Mesh(geometry, material);
 

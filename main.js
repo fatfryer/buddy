@@ -7,6 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import {Pane} from 'tweakpane';
 import { texture } from 'three/tsl';
 import { Weapon } from './constructs/weapons/Weapon';
+import { GuidedMissile } from './constructs/weapons/GuidedMissile';
 
 
 // init physics
@@ -67,6 +68,9 @@ async function main() {
 
   const missile = new Weapon(scene, RAPIER, world);
   missile.loadModel('./models/nuke.glb', missileParams);
+
+  // const missile = new GuidedMissile(scene, RAPIER, world);
+  // missile.loadModel('./models/nuke.glb', missileParams);
 
   //////
 
@@ -152,17 +156,8 @@ async function main() {
 
     world.step()
 
-    // avatar.update();
-    // ball.update();
-    // balltest.update();
-    // ball.update();
-    // aball.update();
-    // leftArm.update();
-    // rightArm.update();
-    // leftLeg.update();
-    // rightLeg.update();
     avatar.update();
-    missile.update();
+    missile.update(camera);
   
     ctrls.update();
     renderDebugView();
