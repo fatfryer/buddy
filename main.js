@@ -59,18 +59,17 @@ async function main() {
   // })
   let missileParams = {
     rotation: {
-      w: 0.1,
-      x: 0.0,
-      y: 0.0,
-      z: 0.1,
+      w: 0.5,
+      x: 0.3,
+      y: 0.3,
+      z: 0.8,
     }
   }
 
-  const missile = new Weapon(scene, RAPIER, world);
-  missile.loadModel('./models/nuke.glb', missileParams);
-
-  // const missile = new GuidedMissile(scene, RAPIER, world);
+  // const missile = new Weapon(scene, RAPIER, world);
   // missile.loadModel('./models/nuke.glb', missileParams);
+
+
 
   //////
 
@@ -121,6 +120,10 @@ async function main() {
   }
 
   let avatar = new Avatar(RAPIER, world, avatarParams, scene);
+
+  const missile = new GuidedMissile(scene, RAPIER, world, camera);
+  missile.loadModel('./models/nuke.glb', missileParams);
+  missile.setTarget(avatar);
 
 
 

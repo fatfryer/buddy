@@ -7,10 +7,11 @@ const sceneMiddle = new THREE.Vector3(0, 0, 0);
 
 
 class Weapon {
-    constructor(scene, RAPIER, world) {
+    constructor(scene, RAPIER, world, camera) {
         this.model = null;
         this.scene = scene;
         this.RAPIER = RAPIER;
+        this.camera = camera;
         this.world = world;
         this.rigidBody = null;
         this.active = false;
@@ -49,7 +50,7 @@ class Weapon {
         this.model.visible = false;
     }
 
-    update(){
+    updateMeshAndCollider(){
         this.rigidBody.resetForces();
         let {x, y, z} = this.rigidBody.translation();
         let pos = new THREE.Vector3(x, y, z);
