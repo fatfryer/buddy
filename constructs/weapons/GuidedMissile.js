@@ -28,7 +28,14 @@ class GuidedMissile extends Weapon {
 
     launch(){
         console.log("LAUNCH THE ROCKETS")
+        this.isLaunched = true;
+
     }
+
+    explode(){
+    
+    }
+
     update(){
         this.updateMeshAndCollider();
 
@@ -68,6 +75,22 @@ class GuidedMissile extends Weapon {
 
 
 
+        }
+        else{
+            console.log("we are flying")
+
+            const missilePos = this.rigidBody.translation();
+            const distance = new THREE.Vector3(
+                missilePos.x - this.target.head.mesh.position.x,
+                missilePos.y - this.target.head.mesh.position.y,
+                missilePos.z - this.target.head.mesh.position.z
+            ).length();
+            
+            if (distance < 2){
+                console.log("TOO CLOSE! HERE COMES THE BOOM")
+                this.explode();
+            }
+            this.isLaunched = false;
         }
     }
 
