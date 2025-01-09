@@ -59,10 +59,10 @@ async function main() {
   // })
   let missileParams = {
     rotation: {
-      w: 0.5,
-      x: 0.3,
-      y: 0.3,
-      z: 0.8,
+      w: 0.1,
+      x: 0.0,
+      y: 0.0,
+      z: 0.4,
     }
   }
 

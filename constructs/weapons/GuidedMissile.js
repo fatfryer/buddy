@@ -13,7 +13,6 @@ class GuidedMissile extends Weapon {
         
         // // Setup event listeners
         document.addEventListener('mousemove', (event) => {
-            console.log("mouse moved")
             this.mouse.x = event.clientX;
             this.mouse.y = event.clientY;
         });
@@ -46,16 +45,25 @@ class GuidedMissile extends Weapon {
             
             this.rigidBody.setTranslation(vector, true);
 
-            const direction = new THREE.Vector3()
-            .subVectors(this.target.head.mesh.position, vector)
-            .normalize();
+            const up = new THREE.Vector3(0,1,0);
+            const matrix = new THREE.Matrix4();
+            matrix.lookAt(vector, this.target.head.mesh.position, up);
 
-            console.log(this.target.head.mesh.position)
 
-            const quaternion = new THREE.Quaternion();
-            quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), direction);
+            let quaternion = new THREE.Quaternion();
+            quaternion.setFromRotationMatrix(matrix);
+
+            const adjustment = new THREE.Quaternion();
+            adjustment.setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI/2);
+
+            quaternion.multiply(adjustment);
 
             this.rigidBody.setRotation(quaternion, true);
+
+            // const modelQuaternion = quaternion.clone();
+            // const yRotation = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI/2);
+            // modelQuaternion.multiply(yRotation);
+
             this.model.quaternion.copy(quaternion);
 
 

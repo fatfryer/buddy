@@ -24,10 +24,11 @@ class Weapon {
     
         loader.load(path, (gltf) => {
             this.model = gltf.scene;
+            // this.model.rotateY(-Math.PI/2);
             this.scene.add(gltf.scene);
 
             let rigidBodyDesc = this.RAPIER.RigidBodyDesc.dynamic()
-                .setRotation(loadParams.rotation)
+                // .setRotation(loadParams.rotation)
             // .setRotation(loadParams.rotation.w, loadParams.rotation.x, loadParams.rotation.y, loadParams.rotation.z)
             this.rigidBody = this.world.createRigidBody(rigidBodyDesc);
 
