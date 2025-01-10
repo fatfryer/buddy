@@ -10,6 +10,7 @@ class GuidedMissile extends Weapon {
         this.target = null;
         this.isLaunched = false;
         this.launchVelocity = 20;
+        this.rewardAmount = 99;
         
         // // Setup event listeners
         document.addEventListener('mousemove', (event) => {
@@ -20,6 +21,10 @@ class GuidedMissile extends Weapon {
         document.addEventListener('click', (event) => {
             this.launch();
         });
+
+        // this.pane = new Pane();
+        // this.pane.addBinding({})
+        
 
     }
 

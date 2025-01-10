@@ -131,10 +131,13 @@ async function main() {
 
   renderer.render( scene, camera );
 
- 
   const pane = new Pane();
-  const title = {title: "string"}
-  pane.addBinding(title, 'title');
+  const params = {
+    Money: 0,
+  }
+  pane.addBinding(params, 'Money', {
+    readonly: true,
+  });
 
   const pointsGeo = new THREE.BufferGeometry();
   const pointsMat = new THREE.PointsMaterial({
@@ -178,6 +181,7 @@ async function main() {
         const avatar = avatarRigidBody.userData.instance;
 
         missile.explode();
+        params.Money += missile.rewardAmount;
 
 
 
