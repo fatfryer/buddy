@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import RAPIER from '@dimforge/rapier3d-compat';
-import { Avatar } from './constructs/avatar';
+import { Avatar } from './constructs/Avatar';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 import {Pane} from 'tweakpane';
@@ -151,13 +151,39 @@ async function main() {
 
   }
   const sceneMiddle = new THREE.Vector3(0, 0, 0);
+
+  let eventQueue = new RAPIER.EventQueue(true);
   
 
   function animate() {
     requestAnimationFrame(animate)
 
 
-    world.step()
+    world.step(eventQueue);
+    eventQueue.drainCollisionEvents( (handle1, handle2, started) => {
+
+      const collider2 = world.getCollider(handle2);
+      const collider1 = world.getCollider(handle1);
+
+      const body1 = collider1.parent();
+      const body2 = collider2.parent();
+
+      if (body1.userData?.type === 'avatar' && body2.userData?.type === 'weapon' ||
+          body1.userData?.type === 'weapon' && body2.userData?.type === 'avatar'){
+
+        const missileRigidBody = body1.userData?.type === 'weapon' ? body1 : body2;
+        const avatarRigidBody = body1.userData?.type === 'avatar' ? body1 : body2;
+
+        const missile = missileRigidBody.userData.instance;
+        const avatar = avatarRigidBody.userData.instance;
+
+        missile.explode();
+
+
+
+      }
+
+    })
 
     avatar.update();
     missile.update(camera);

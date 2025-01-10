@@ -20,6 +20,7 @@ class GuidedMissile extends Weapon {
         document.addEventListener('click', (event) => {
             this.launch();
         });
+
     }
 
     setTarget(target){
@@ -30,17 +31,36 @@ class GuidedMissile extends Weapon {
         console.log("LAUNCH THE ROCKETS")
         this.isLaunched = true;
 
+        const missilePos = this.rigidBody.translation();
+        const targetPos = this.target.head.mesh.position;
+
+        const direction = new THREE.Vector3()
+        .subVectors(targetPos, missilePos)
+        .normalize();
+
+        const launchVelocity = 100;
+        const linvel = direction.multiplyScalar(launchVelocity);
+        this.rigidBody.setLinvel(linvel, true);
+
+
+
     }
 
     explode(){
+        console.log("explosion");
+        this.createExplosionParticles();
+
+
     
+    }
+
+    createExplosionParticles() {
     }
 
     update(){
         this.updateMeshAndCollider();
 
         if (!this.isLaunched) {
-            console.log("we are attaching to the mouse")
 
             const vector = new THREE.Vector3();
             vector.set(
@@ -75,22 +95,6 @@ class GuidedMissile extends Weapon {
 
 
 
-        }
-        else{
-            console.log("we are flying")
-
-            const missilePos = this.rigidBody.translation();
-            const distance = new THREE.Vector3(
-                missilePos.x - this.target.head.mesh.position.x,
-                missilePos.y - this.target.head.mesh.position.y,
-                missilePos.z - this.target.head.mesh.position.z
-            ).length();
-            
-            if (distance < 2){
-                console.log("TOO CLOSE! HERE COMES THE BOOM")
-                this.explode();
-            }
-            this.isLaunched = false;
         }
     }
 

@@ -32,7 +32,13 @@ class Weapon {
             // .setRotation(loadParams.rotation.w, loadParams.rotation.x, loadParams.rotation.y, loadParams.rotation.z)
             this.rigidBody = this.world.createRigidBody(rigidBodyDesc);
 
-            let colliderDesc = this.RAPIER.ColliderDesc.capsule(3, 1);
+            this.rigidBody.userData = {
+                type: "weapon",
+                instance: this
+            }
+
+            let colliderDesc = this.RAPIER.ColliderDesc.capsule(3, 1)
+            .setActiveEvents(RAPIER.ActiveEvents.COLLISION_EVENTS);
             this.world.createCollider(colliderDesc, this.rigidBody);
 
             

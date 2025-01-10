@@ -87,7 +87,6 @@ class Avatar {
 
     this.initBalls(RAPIER, world, scene);
 
-
     this.headJointParams = RAPIER.JointData.spherical({ x: 0.0, y: -this.headParams.size, z: 0.0 }, { x: 0.0, y: bodySize, z: 0.0 });
   };
 
@@ -100,6 +99,31 @@ class Avatar {
     this.rightArm = await getBall(RAPIER, world, this.rightArmParams.size, this.rightArmParams.x, this.rightArmParams.y, this.rightArmParams.z);
     this.leftLeg = await getBall(RAPIER, world, this.leftLegParams.size, this.leftLegParams.x, this.leftLegParams.y, this.leftLegParams.z);
     this.rightLeg = await getBall(RAPIER, world, this.rightLegParams.size, this.rightLegParams.x, this.rightLegParams.y, this.rightLegParams.z);
+
+    this.head.rigid.userData = {
+      type: "avatar",
+      instance: this
+    }
+
+    this.body.rigid.userData = {
+      type: "avatar",
+      instance: this
+    }
+
+    this.leftArm.rigid.userData = {
+      type: "avatar",
+      instance: this
+    }
+
+    this.rightArm.rigid.userData = {
+      type: "avatar",
+      instance: this
+    }
+
+    this.leftLeg.rigid.userData = {
+      type: "avatar",
+      instance: this
+    }
 
     scene.add(this.head.mesh);
     scene.add(this.body.mesh);
