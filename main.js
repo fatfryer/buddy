@@ -7,7 +7,6 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import {Pane} from 'tweakpane';
 import { label, texture } from 'three/tsl';
 import { Weapon } from './constructs/weapons/Weapon';
-import { GuidedMissile } from './constructs/weapons/GuidedMissile';
 
 
 // init physics
@@ -121,7 +120,7 @@ async function main() {
 
   let avatar = new Avatar(RAPIER, world, avatarParams, scene);
 
-  const missile = new GuidedMissile(scene, RAPIER, world, camera);
+  const missile = new Weapon(scene, RAPIER, world, camera);
   missile.loadModel('./models/baseball.glb', missileParams);
   missile.setTarget(avatar);
   missile.activate();
@@ -211,6 +210,8 @@ async function main() {
 
         const missile = missileRigidBody.userData.instance;
         const avatar = avatarRigidBody.userData.instance;
+
+        console.log("where is the collision")
 
         missile.explode();
         params.Money += missile.rewardAmount;
