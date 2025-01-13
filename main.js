@@ -124,6 +124,7 @@ async function main() {
   const missile = new GuidedMissile(scene, RAPIER, world, camera);
   missile.loadModel('./models/baseball.glb', missileParams);
   missile.setTarget(avatar);
+  missile.activate();
 
   // missile.deactivate();
 
@@ -151,13 +152,15 @@ async function main() {
       missile.deactivate();
     });
 
-    // const btn2 = pane.addButton({
-    //   titie:'Yah',
-    //   label: 'Activate'});
+    const btn2 = pane.addButton({
+      title:'Yah',
+      label: 'Activate'});
 
-    // btn2.on('click', () => {
-    //   missile.activate();
-    // });
+    btn2.on('click', () => {
+      missile.activate();
+    });
+
+
 
   
 
@@ -222,6 +225,7 @@ async function main() {
 
     }
     animate()
+    missile.deactivate();
 
 
 }

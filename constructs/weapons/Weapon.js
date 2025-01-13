@@ -26,36 +26,39 @@ class Weapon {
             this.model = gltf.scene;
             // this.model.rotateY(-Math.PI/2);
             this.model.scale.set(5, 3, 5)
-            this.scene.add(gltf.scene);
-
-            let rigidBodyDesc = this.RAPIER.RigidBodyDesc.dynamic()
-                // .setRotation(loadParams.rotation)
-            // .setRotation(loadParams.rotation.w, loadParams.rotation.x, loadParams.rotation.y, loadParams.rotation.z)
-            this.rigidBody = this.world.createRigidBody(rigidBodyDesc);
-
-            this.rigidBody.userData = {
-                type: "weapon",
-                instance: this
-            }
-
-            let colliderDesc = this.RAPIER.ColliderDesc.capsule(3, 1)
-            .setActiveEvents(RAPIER.ActiveEvents.COLLISION_EVENTS);
-            this.world.createCollider(colliderDesc, this.rigidBody);
-
             
         });
+
         
         // this.model.visible = false;
     }
 
     activate(){
+        
+        this.scene.add(this.model);
+
+        let rigidBodyDesc = this.RAPIER.RigidBodyDesc.dynamic()
+            // .setRotation(loadParams.rotation)
+        // .setRotation(loadParams.rotation.w, loadParams.rotation.x, loadParams.rotation.y, loadParams.rotation.z)
+        this.rigidBody = this.world.createRigidBody(rigidBodyDesc);
+
+        this.rigidBody.userData = {
+            type: "weapon",
+            instance: this
+        }
+
+        this.collider =  this.RAPIER.ColliderDesc.capsule(3, 1)
+        .setActiveEvents(RAPIER.ActiveEvents.COLLISION_EVENTS);
+        this.world.createCollider(this.collider, this.rigidBody);
+
         this.active = true;
-        this.model.visible = true;
     }
 
     deactivate(){
         this.active = false;
         this.model.visible = false;
+        this.world.removeCollider(this.rigidBody.collider());
+        // this.world.removeRigidBody(this.rigidBody);
     }
 
     updateMeshAndCollider(){
