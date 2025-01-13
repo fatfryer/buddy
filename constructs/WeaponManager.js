@@ -17,7 +17,7 @@ class WeaponManager {
     }
 
     setupPane() {
-        const pane = new Pane();
+        this.pane = new Pane();
 
         const weapons = Object.keys(this.weaponTypes);
         pane.addBinding({ weapon: weapons[0] }, 'weapon', {

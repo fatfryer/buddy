@@ -25,6 +25,7 @@ class Weapon {
         loader.load(path, (gltf) => {
             this.model = gltf.scene;
             // this.model.rotateY(-Math.PI/2);
+            this.model.scale.set(5, 3, 5)
             this.scene.add(gltf.scene);
 
             let rigidBodyDesc = this.RAPIER.RigidBodyDesc.dynamic()

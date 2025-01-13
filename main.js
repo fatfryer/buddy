@@ -5,7 +5,7 @@ import { Avatar } from './constructs/Avatar';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 import {Pane} from 'tweakpane';
-import { texture } from 'three/tsl';
+import { label, texture } from 'three/tsl';
 import { Weapon } from './constructs/weapons/Weapon';
 import { GuidedMissile } from './constructs/weapons/GuidedMissile';
 
@@ -122,8 +122,12 @@ async function main() {
   let avatar = new Avatar(RAPIER, world, avatarParams, scene);
 
   const missile = new GuidedMissile(scene, RAPIER, world, camera);
-  missile.loadModel('./models/nuke.glb', missileParams);
+  missile.loadModel('./models/baseball.glb', missileParams);
   missile.setTarget(avatar);
+
+  // missile.deactivate();
+
+  
 
 
 
@@ -138,6 +142,24 @@ async function main() {
   pane.addBinding(params, 'Money', {
     readonly: true,
   });
+
+  const btn = pane.addButton({
+    title: 'Nah',
+    label: 'Deactivate'});
+
+    btn.on('click', () => {
+      missile.deactivate();
+    });
+
+    // const btn2 = pane.addButton({
+    //   titie:'Yah',
+    //   label: 'Activate'});
+
+    // btn2.on('click', () => {
+    //   missile.activate();
+    // });
+
+  
 
   const pointsGeo = new THREE.BufferGeometry();
   const pointsMat = new THREE.PointsMaterial({
@@ -158,6 +180,7 @@ async function main() {
   let eventQueue = new RAPIER.EventQueue(true);
   
 
+  const lock = true;
   function animate() {
     requestAnimationFrame(animate)
 
