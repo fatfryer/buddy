@@ -7,6 +7,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import {Pane} from 'tweakpane';
 import { label, texture } from 'three/tsl';
 import { Weapon } from './constructs/weapons/Weapon';
+import { WeaponManager } from './constructs/WeaponManager';
 
 
 // init physics
@@ -120,9 +121,12 @@ async function main() {
 
   let avatar = new Avatar(RAPIER, world, avatarParams, scene);
 
-  const missile = new Weapon(scene, RAPIER, world, camera);
-  missile.loadModel('./models/nuke.glb', missileParams);
-  missile.setTarget(avatar);
+  // const missile = new Weapon(scene, RAPIER, world, camera);
+  // missile.loadModel('./models/nuke.glb', missileParams);
+  // missile.setTarget(avatar);
+
+  // BELOW IS REALLY IMPORTANT, IT WILL BRING THE MISSILE MODEL FOR THE ABOVE CODE INTO THE RENDER.
+  // don't forget the update function 
   // missile.activate();
 
   // missile.deactivate();
@@ -138,34 +142,35 @@ async function main() {
 
   renderer.render( scene, camera );
 
-  const pane = new Pane();
-  const params = {
-    Money: 0,
-  }
-  pane.addBinding(params, 'Money', {
-    readonly: true,
-  });
+  // const pane = new Pane();
+  // const params = {
+  //   Money: 0,
+  // }
+  // pane.addBinding(params, 'Money', {
+  //   readonly: true,
+  // });
 
-  const btn = pane.addButton({
-    title: 'Nah',
-    label: 'Deactivate'});
+  // const btn = pane.addButton({
+  //   title: 'Nah',
+  //   label: 'Deactivate'});
 
-    btn.on('click', () => {
-      missile.deactivate();
-    });
+  //   btn.on('click', () => {
+  //     missile.deactivate();
+  //   });
 
-    const btn2 = pane.addButton({
-      title:'Yah',
-      label: 'Activate'});
+  //   const btn2 = pane.addButton({
+  //     title:'Yah',
+  //     label: 'Activate'});
 
-    btn2.on('click', () => {
-      missile.activate();
-    });
+  //   btn2.on('click', () => {
+  //     missile.activate();
+  //   });
 
-    pane.containerElem_.addEventListener('click', (event) => {
-      event.stopPropagation();
-    }
-    );
+  //   pane.containerElem_.addEventListener('click', (event) => {
+  //     event.stopPropagation();
+  //   }
+  //   );
+  const manager = new WeaponManager(scene, RAPIER, world, camera);
 
 
 
@@ -253,7 +258,8 @@ async function main() {
     })
 
     avatar.update();
-    missile.update(camera);
+    manager.update();
+    // missile.update(camera);
   
     ctrls.update();
     renderDebugView();
@@ -262,7 +268,6 @@ async function main() {
 
     }
     animate()
-    missile.deactivate();
 
 
 }
