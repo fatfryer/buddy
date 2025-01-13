@@ -56,8 +56,8 @@ class Weapon {
 
     deactivate(){
         this.active = false;
-        this.model.visible = false;
         this.world.removeCollider(this.rigidBody.collider());
+        this.scene.remove(this.model);
         // this.world.removeRigidBody(this.rigidBody);
     }
 

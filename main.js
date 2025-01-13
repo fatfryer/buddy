@@ -160,6 +160,12 @@ async function main() {
       missile.activate();
     });
 
+    console.log(pane.containerElem_);
+    pane.containerElem_.addEventListener('click', (event) => {
+      event.stopPropagation();
+    }
+    );
+
 
 
   

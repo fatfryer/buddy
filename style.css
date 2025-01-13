@@ -6,5 +6,5 @@ body {
   position: absolute;
   top: 50%; 
   left: 50%; 
-  transform: translate(-50%, 520%) scale(3); 
+  transform: translate(-50%, 120%) scale(3); 
 }
