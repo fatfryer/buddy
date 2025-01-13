@@ -204,6 +204,14 @@ async function getBall(RAPIER, world, bodySize, x, y, z, density = 0.1) {
         let pos = new THREE.Vector3(x, y, z);
         let dir = pos.clone().sub(sceneMiddle).normalize();
         rigid.addForce(dir.multiplyScalar(-0.5), true);
+
+        // 1. Get rotation
+        const rotation = rigid.rotation();
+       // 2. Create the quaternion
+        const quaternion = new THREE.Quaternion(rotation.x, rotation.y, rotation.z, rotation.w);
+      // 3. Set the rotation to the mesh
+        mesh.quaternion.copy(quaternion)
+        
         mesh.position.set(x, y, z);
     }
     return { mesh, rigid, update };

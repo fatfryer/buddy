@@ -1,3 +1,7 @@
+import { Pane } from 'tweakpane';
+import { Weapon } from './weapons/Weapon';
+import * as THREE from 'three';
+
 class WeaponManager {
     constructor(scene, RAPIER, world, camera) {
         this.scene = scene;
@@ -7,7 +11,7 @@ class WeaponManager {
         this.currentWeapon = null;
         this.weaponTypes = {
             missile: {
-                class: GuidedMissile,
+                class: Weapon,
                 modelPath: './models/nuke.glb',
                 params: {}
             }

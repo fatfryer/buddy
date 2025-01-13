@@ -38,13 +38,13 @@ async function main() {
 
 
   //create ground 
-  let groundColliderDesc = RAPIER.ColliderDesc.cuboid(50, 0.1, 50)
+  let groundColliderDesc = RAPIER.ColliderDesc.cuboid(500, 0.1, 500)
     .setTranslation(0.0, -6.0, 0.0);
   world.createCollider(groundColliderDesc);
 
-  const floorGeo = new THREE.BoxGeometry(50, 0.1, 50);
+  const floorGeo = new THREE.BoxGeometry(500, 0.1, 500);
   const floorMat = new THREE.MeshLambertMaterial({
-    color: 0xffffff,
+    color: 0x1ea112,
   });
   const floor = new THREE.Mesh(floorGeo, floorMat);
   floor.position.set(0.0, -6, 0.0);
@@ -121,11 +121,14 @@ async function main() {
   let avatar = new Avatar(RAPIER, world, avatarParams, scene);
 
   const missile = new Weapon(scene, RAPIER, world, camera);
-  missile.loadModel('./models/baseball.glb', missileParams);
+  missile.loadModel('./models/nuke.glb', missileParams);
   missile.setTarget(avatar);
-  missile.activate();
+  // missile.activate();
 
   // missile.deactivate();
+
+  const vector = new THREE.Vector3();
+  
 
   
 
@@ -159,7 +162,6 @@ async function main() {
       missile.activate();
     });
 
-    console.log(pane.containerElem_);
     pane.containerElem_.addEventListener('click', (event) => {
       event.stopPropagation();
     }
@@ -194,13 +196,44 @@ async function main() {
 
 
     world.step(eventQueue);
-    eventQueue.drainCollisionEvents( (handle1, handle2, started) => {
+    // eventQueue.drainCollisionEvents( (handle1, handle2, started) => {
+
+    //   const collider2 = world.getCollider(handle2);
+    //   const collider1 = world.getCollider(handle1);
+
+    //   const body1 = collider1.parent();
+    //   const body2 = collider2.parent();
+
+    //   if (body1.userData?.type === 'avatar' && body2.userData?.type === 'weapon' ||
+    //       body1.userData?.type === 'weapon' && body2.userData?.type === 'avatar'){
+
+    //     const missileRigidBody = body1.userData?.type === 'weapon' ? body1 : body2;
+    //     const avatarRigidBody = body1.userData?.type === 'avatar' ? body1 : body2;
+
+    //     const missile = missileRigidBody.userData.instance;
+    //     const avatar = avatarRigidBody.userData.instance;
+
+    //     console.log("where is the collision")
+
+    //     missile.explode();
+    //     params.Money += missile.rewardAmount;
+
+
+
+    //   }
+
+    // })
+
+    eventQueue.drainContactForceEvents( event => {
+      let handle1 = event.collider1();
+      let handle2 = event.collider2();
 
       const collider2 = world.getCollider(handle2);
       const collider1 = world.getCollider(handle1);
 
       const body1 = collider1.parent();
       const body2 = collider2.parent();
+
 
       if (body1.userData?.type === 'avatar' && body2.userData?.type === 'weapon' ||
           body1.userData?.type === 'weapon' && body2.userData?.type === 'avatar'){
@@ -211,14 +244,11 @@ async function main() {
         const missile = missileRigidBody.userData.instance;
         const avatar = avatarRigidBody.userData.instance;
 
-        console.log("where is the collision")
 
         missile.explode();
         params.Money += missile.rewardAmount;
 
-
-
-      }
+    }
 
     })
 

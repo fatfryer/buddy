@@ -45,7 +45,7 @@ class Weapon {
         loader.load(path, (gltf) => {
             this.model = gltf.scene;
             // this.model.rotateY(-Math.PI/2);
-            this.model.scale.set(5, 3, 5)
+            // this.model.scale.set(5, 3, 5)
             
         });
 
@@ -54,19 +54,21 @@ class Weapon {
     }
 
     launch(){
-        console.log("LAUNCH THE ROCKETS")
-        this.isLaunched = true;
+        if (this.active) {
+            console.log("LAUNCH THE ROCKETS")
+            this.isLaunched = true;
 
-        const missilePos = this.rigidBody.translation();
-        const targetPos = this.target.head.mesh.position;
+            const missilePos = this.rigidBody.translation();
+            const targetPos = this.target.head.mesh.position;
 
-        const direction = new THREE.Vector3()
-        .subVectors(targetPos, missilePos)
-        .normalize();
+            const direction = new THREE.Vector3()
+            .subVectors(targetPos, missilePos)
+            .normalize();
 
-        const launchVelocity = 100;
-        const linvel = direction.multiplyScalar(launchVelocity);
-        this.rigidBody.setLinvel(linvel, true);
+            const launchVelocity = 100;
+            const linvel = direction.multiplyScalar(launchVelocity);
+            this.rigidBody.setLinvel(linvel, true);
+        }
 
 
 
@@ -74,34 +76,43 @@ class Weapon {
 
     explode(){
         console.log("explosion");
+        this.deactivate();
+        this.activate();
     }
 
     activate(){
-        
-        this.scene.add(this.model);
+        if (!this.active){
+            this.scene.add(this.model);
 
-        let rigidBodyDesc = this.RAPIER.RigidBodyDesc.dynamic()
-            // .setRotation(loadParams.rotation)
-        // .setRotation(loadParams.rotation.w, loadParams.rotation.x, loadParams.rotation.y, loadParams.rotation.z)
-        this.rigidBody = this.world.createRigidBody(rigidBodyDesc);
+            let rigidBodyDesc = this.RAPIER.RigidBodyDesc.dynamic()
+            .setGravityScale(0)
+                // .setRotation(loadParams.rotation)
+            // .setRotation(loadParams.rotation.w, loadParams.rotation.x, loadParams.rotation.y, loadParams.rotation.z)
+            this.rigidBody = this.world.createRigidBody(rigidBodyDesc);
 
-        this.rigidBody.userData = {
-            type: "weapon",
-            instance: this
+            this.rigidBody.userData = {
+                type: "weapon",
+                instance: this
+            }
+
+            this.collider =  this.RAPIER.ColliderDesc.capsule(3, 1)
+            .setActiveEvents(RAPIER.ActiveEvents.CONTACT_FORCE_EVENTS);
+            this.world.createCollider(this.collider, this.rigidBody);
+
+            this.active = true;
+
+
         }
-
-        this.collider =  this.RAPIER.ColliderDesc.capsule(3, 1)
-        .setActiveEvents(RAPIER.ActiveEvents.COLLISION_EVENTS);
-        this.world.createCollider(this.collider, this.rigidBody);
-
-        this.active = true;
     }
 
     deactivate(){
-        this.active = false;
-        this.world.removeCollider(this.rigidBody.collider());
-        this.scene.remove(this.model);
-        // this.world.removeRigidBody(this.rigidBody);
+        if (this.active){
+            this.active = false;
+            this.isLaunched = false;
+            this.world.removeCollider(this.rigidBody.collider());
+            this.scene.remove(this.model);
+            this.world.removeRigidBody(this.rigidBody);
+        }
     }
 
     updateMeshAndCollider(){
@@ -114,10 +125,11 @@ class Weapon {
     }
 
     update(){
-        this.updateMeshAndCollider();
+        if (this.active){
+            this.updateMeshAndCollider();
+        }
 
-        if (!this.isLaunched) {
-
+        if (!this.isLaunched && this.active) {
             const vector = new THREE.Vector3();
             vector.set(
                 (this.mouse.x / window.innerWidth) * 2 - 1,
@@ -127,6 +139,8 @@ class Weapon {
             vector.unproject(this.camera);
             
             this.rigidBody.setTranslation(vector, true);
+
+            
 
             const up = new THREE.Vector3(0,1,0);
             const matrix = new THREE.Matrix4();
@@ -152,10 +166,6 @@ class Weapon {
 
 
         }
-    }
-
-    handleCollision(){
-        return this.rewardAmount;
     }
 }
 
