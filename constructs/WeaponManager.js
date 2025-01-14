@@ -80,19 +80,6 @@ class WeaponManager {
             }
         })
 
-        // this.weaponSelector = this.tabs.pages[0].addBinding(
-        //   {
-        //     weapon: 'hi'
-        //   },
-        //   'weapon',
-        //   {
-        //     options: this.getUnlockedWeaponsOptions(),
-        //     label: 'Select Weapon'
-        //   }
-        // ).on('change', (ev) => {
-        //   this.switchWeapon(ev.value);
-        // })
-
         
 
         Object.entries(this.weaponTypes).forEach(([weaponKey, weaponData]) => {
@@ -112,16 +99,7 @@ class WeaponManager {
     }
 
 
-  // getUnlockedWeaponsOptions() {
-  //   return Object.fromEntries(
-  //     Array.from(this.unlockedWeapons).map(key => [
-  //       this.weaponTypes[key].displayName,
-  //       key
-  //     ])
-  //   );
-  // }
-
-  switchWeapon(weaponType) {
+  async switchWeapon(weaponType) {
     if (this.currentWeapon) {
       this.currentWeapon.deactivate();
     }
@@ -136,6 +114,7 @@ class WeaponManager {
       this.target,
     );
 
+    await this.currentWeapon.loadModel(weaponConfig.modelPath)
 
     this.currentWeapon.activate();
   }

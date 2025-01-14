@@ -10,7 +10,6 @@ import { Weapon } from './constructs/weapons/Weapon';
 import { WeaponManager } from './constructs/WeaponManager';
 
 
-// init physics
 async function main() {
 
   await RAPIER.init();
@@ -26,12 +25,14 @@ async function main() {
   camera.position.set( 0, 0, 100 );
   camera.lookAt( 0, 0, 0 );
 
-  // init ctrls
-  const ctrls = new OrbitControls(camera, renderer.domElement);
-  ctrls.enableDamping = true;
 
   //make the scene
   const scene = new THREE.Scene();
+  renderer.render( scene, camera );
+
+  // init ctrls
+  const ctrls = new OrbitControls(camera, renderer.domElement);
+  ctrls.enableDamping = true;
 
   // add lighting
   const ambientLight = new THREE.AmbientLight(0xffffff, 1); // Adjust color and intensity
@@ -39,7 +40,7 @@ async function main() {
 
 
   //create ground 
-  let groundColliderDesc = RAPIER.ColliderDesc.cuboid(500, 0.1, 500)
+  let groundColliderDesc = RAPIER.ColliderDesc.cuboid(200, 0.1, 200)
     .setTranslation(0.0, -6.0, 0.0);
   world.createCollider(groundColliderDesc);
 
@@ -51,6 +52,44 @@ async function main() {
   floor.position.set(0.0, -6, 0.0);
   scene.add(floor);
 
+//   // create walls
+// // Wall dimensions
+// const wallWidth = 400;
+// const wallHeight = 200;
+
+// // Create walls and colliders
+// const walls = [];
+// for (let i = 0; i < 4; i++) {
+//   const angle = Math.PI * i / 2; // 0, PI/2, PI, 3*PI/2 for each wall
+//   const x = 200 * Math.cos(angle);
+//   const z = 200 * Math.sin(angle);
+
+//   // Create a Rigid Body
+//   const wallRigidBodyDesc = RAPIER.RigidBodyDesc().kinem 
+//       .setTranslation(x, wallHeight / 2, z); 
+
+//   // Rotate the Rigid Body
+//   wallRigidBodyDesc.setRotation(new THREE.Quaternion(0, angle + Math.PI / 2, 0)); 
+
+//   const rigidBody = world.createRigidBody(wallRigidBodyDesc);
+
+
+//   // Create Rapier collider
+//   const wallColliderDesc = RAPIER.ColliderDesc.cuboid(wallWidth / 2, wallHeight / 2, 0.1)
+//     .setTranslation(x, wallHeight / 2, z);
+//   const wallCollider = world.createCollider(wallColliderDesc);
+
+//   // Create Three.js mesh
+//   const wallGeo = new THREE.BoxGeometry(wallWidth, wallHeight, 0.1);
+//   const wallMat = new THREE.MeshLambertMaterial({ color: 0x808080 }); 
+//   const wall = new THREE.Mesh(wallGeo, wallMat);
+//   wall.position.set(x, wallHeight / 2, z);
+//   wall.rotation.y = angle + Math.PI / 2; // Rotate walls to face inwards
+//   scene.add(wall);
+
+//   walls.push({ collider: wallCollider, mesh: wall }); 
+// }
+
   let missileParams = {
     rotation: {
       w: 0.1,
@@ -59,9 +98,6 @@ async function main() {
       z: 0.4,
     }
   }
-
-  // const missile = new Weapon(scene, RAPIER, world);
-  // missile.loadModel('./models/nuke.glb', missileParams);
 
   let avatarParams = {
 
@@ -105,68 +141,20 @@ async function main() {
 
   let avatar = new Avatar(RAPIER, world, avatarParams, scene);
 
-  // const missile = new Weapon(scene, RAPIER, world, camera);
-  // missile.loadModel('./models/nuke.glb', missileParams);
-  // missile.setTarget(avatar);
 
-  // // BELOW IS REALLY IMPORTANT, IT WILL BRING THE MISSILE MODEL FOR THE ABOVE CODE INTO THE RENDER.
-  // // don't forget the update function 
-  // missile.activate();
-
-  // missile.deactivate();
-
-  const vector = new THREE.Vector3();
-  
-
-  
-
-
-
-  /////
-
-  renderer.render( scene, camera );
-
-  // const pane = new Pane();
-  // const params = {
-  //   Money: 0,
-  // }
-  // pane.addBinding(params, 'Money', {
-  //   readonly: true,
-  // });
-
-  // const btn = pane.addButton({
-  //   title: 'Nah',
-  //   label: 'Deactivate'});
-
-  //   btn.on('click', () => {
-  //     missile.deactivate();
-  //   });
-
-  //   const btn2 = pane.addButton({
-  //     title:'Yah',
-  //     label: 'Activate'});
-
-  //   btn2.on('click', () => {
-  //     missile.activate();
-  //   });
-
-  //   pane.containerElem_.addEventListener('click', (event) => {
-  //     event.stopPropagation();
-  //   }
-  //   );
   const manager = new WeaponManager(scene, RAPIER, world, camera, avatar);
 
-
-
   
 
+  // debug stuff
+
   const pointsGeo = new THREE.BufferGeometry();
-  const pointsMat = new THREE.PointsMaterial({
-    size:1,
-    vertexColors: true,
-  });
-  const points = new THREE.Points(pointsGeo, pointsMat);
-  scene.add(points);
+    const pointsMat = new THREE.PointsMaterial({
+      size:1,
+      vertexColors: true,
+    });
+    const points = new THREE.Points(pointsGeo, pointsMat);
+    scene.add(points);
 
   function renderDebugView(){
     const {vertices, colors} = world.debugRender();
@@ -174,45 +162,13 @@ async function main() {
     pointsGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
 
   }
-  const sceneMiddle = new THREE.Vector3(0, 0, 0);
 
   let eventQueue = new RAPIER.EventQueue(true);
-  
-
-  const lock = true;
   function animate() {
     requestAnimationFrame(animate)
-
-
     world.step(eventQueue);
-    // eventQueue.drainCollisionEvents( (handle1, handle2, started) => {
 
-    //   const collider2 = world.getCollider(handle2);
-    //   const collider1 = world.getCollider(handle1);
-
-    //   const body1 = collider1.parent();
-    //   const body2 = collider2.parent();
-
-    //   if (body1.userData?.type === 'avatar' && body2.userData?.type === 'weapon' ||
-    //       body1.userData?.type === 'weapon' && body2.userData?.type === 'avatar'){
-
-    //     const missileRigidBody = body1.userData?.type === 'weapon' ? body1 : body2;
-    //     const avatarRigidBody = body1.userData?.type === 'avatar' ? body1 : body2;
-
-    //     const missile = missileRigidBody.userData.instance;
-    //     const avatar = avatarRigidBody.userData.instance;
-
-    //     console.log("where is the collision")
-
-    //     missile.explode();
-    //     params.Money += missile.rewardAmount;
-
-
-
-    //   }
-
-    // })
-
+    // collision detection
     eventQueue.drainContactForceEvents( event => {
       let handle1 = event.collider1();
       let handle2 = event.collider2();
@@ -230,13 +186,7 @@ async function main() {
         const missileRigidBody = body1.userData?.type === 'weapon' ? body1 : body2;
         const avatarRigidBody = body1.userData?.type === 'avatar' ? body1 : body2;
 
-        const missile = missileRigidBody.userData.instance;
-        const avatar = avatarRigidBody.userData.instance;
-
-
-        // todo need to fill out the maanger collisions
-        // missile.explode();
-        // params.Money += missile.rewardAmount;
+        // TODO: now that we know that it's the avatar and the weapon now what? I don't think we need either of them. 
 
         manager.handleCollision();
 
@@ -245,10 +195,10 @@ async function main() {
     })
 
     avatar.update();
-    manager.update();
-    // missile.update(camera);
-  
+    manager.update();  
     ctrls.update();
+
+    // add or remove for debug stuff
     renderDebugView();
   
     renderer.render(scene, camera);

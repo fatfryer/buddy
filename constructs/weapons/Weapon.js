@@ -19,17 +19,11 @@ class Weapon {
         this.rewardAmount = 99;
         this.target = null;
         this.isLaunched = false;
-        this.launchVelocity = 20;
+        this.launchVelocity = 400;
         this.mouse = new THREE.Vector3();
         this.target = target;
 
-        const loader = new GLTFLoader();
-    
-        loader.load(path, (gltf) => {
-            this.model = gltf.scene;
-            
-        });
-        
+
 
         // // Setup event listeners
         document.addEventListener('mousemove', (event) => {
@@ -43,6 +37,17 @@ class Weapon {
 
     }
 
+    loadModel(path){
+        return new Promise((resolve) => {
+            const loader = new GLTFLoader();
+            loader.load(path, (gltf) => {
+                this.model = gltf.scene;
+                resolve(this.model);
+            });
+        });
+        
+    }
+
     launch(){
         if (this.active) {
             this.isLaunched = true;
@@ -54,8 +59,7 @@ class Weapon {
             .subVectors(targetPos, missilePos)
             .normalize();
 
-            const launchVelocity = 100;
-            const linvel = direction.multiplyScalar(launchVelocity);
+            const linvel = direction.multiplyScalar(this.launchVelocity);
             this.rigidBody.setLinvel(linvel, true);
         }
 
@@ -73,8 +77,31 @@ class Weapon {
         if (!this.active){
             this.scene.add(this.model);
 
+            const vector = new THREE.Vector3();
+            vector.set(
+                (this.mouse.x / window.innerWidth) * 2 - 1,
+                -(this.mouse.y / window.innerHeight) * 2 + 1,
+                0.9
+            );
+            vector.unproject(this.camera);
+
+            const up = new THREE.Vector3(0,1,0);
+            const matrix = new THREE.Matrix4();
+            matrix.lookAt(vector, this.target.head.mesh.position, up);
+
+
+            let quaternion = new THREE.Quaternion();
+            quaternion.setFromRotationMatrix(matrix);
+
+            const adjustment = new THREE.Quaternion();
+            adjustment.setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI/2);
+
+            quaternion.multiply(adjustment);
+            
             let rigidBodyDesc = this.RAPIER.RigidBodyDesc.dynamic()
             .setGravityScale(0)
+            .setTranslation(vector.x, vector.y, vector.z)
+            .setRotation(quaternion)
                 // .setRotation(loadParams.rotation)
             // .setRotation(loadParams.rotation.w, loadParams.rotation.x, loadParams.rotation.y, loadParams.rotation.z)
             this.rigidBody = this.world.createRigidBody(rigidBodyDesc);
@@ -85,7 +112,8 @@ class Weapon {
             }
 
             this.collider =  this.RAPIER.ColliderDesc.capsule(3, 1)
-            .setActiveEvents(RAPIER.ActiveEvents.CONTACT_FORCE_EVENTS);
+            .setActiveEvents(RAPIER.ActiveEvents.CONTACT_FORCE_EVENTS)
+            .setRestitution(1);
             this.world.createCollider(this.collider, this.rigidBody);
 
             this.active = true;
