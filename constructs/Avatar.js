@@ -193,8 +193,9 @@ async function getBall(RAPIER, world, bodySize, x, y, z, density = 0.1) {
     const TextureLoader = new THREE.TextureLoader();
     const texture = TextureLoader.load('./textures/wazowski.png');
     
-    const material = new THREE.MeshStandardMaterial({
-        map: texture,
+    const material = new THREE.MeshPhongMaterial({
+        // map: texture,
+        color: 0x44aa88
     })
     const mesh = new THREE.Mesh(geometry, material);
 

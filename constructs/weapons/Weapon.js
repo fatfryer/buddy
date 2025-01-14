@@ -17,7 +17,6 @@ class Weapon {
         this.active = false;
         this.cost = 0;
         this.rewardAmount = 99;
-        this.target = null;
         this.isLaunched = false;
         this.launchVelocity = 400;
         this.mouse = new THREE.Vector3();

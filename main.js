@@ -22,7 +22,7 @@ async function main() {
 
   // init camera
   const camera = new THREE.PerspectiveCamera( 35, window.innerWidth / window.innerHeight, 1, 500 );
-  camera.position.set( 0, 0, 100 );
+  camera.position.set( 0, 70, 130 );
   camera.lookAt( 0, 0, 0 );
 
 
@@ -35,60 +35,52 @@ async function main() {
   ctrls.enableDamping = true;
 
   // add lighting
-  const ambientLight = new THREE.AmbientLight(0xffffff, 1); // Adjust color and intensity
+  const ambientLight = new THREE.AmbientLight(0xffffff, 2); // Adjust color and intensity
   scene.add(ambientLight);
+
+  const color = 0xffffff;
+  const intensity = 3;
+  const light = new THREE.DirectionalLight(color, intensity);
+  light.position.set(-1, 4, 4);
+  scene.add(light);
 
 
   //create ground 
-  let groundColliderDesc = RAPIER.ColliderDesc.cuboid(200, 0.1, 200)
-    .setTranslation(0.0, -6.0, 0.0);
+  let groundColliderDesc = RAPIER.ColliderDesc.cuboid(250, 0.1, 250)
+    .setTranslation(0.0, 0.0, 0.0);
   world.createCollider(groundColliderDesc);
 
-  const floorGeo = new THREE.BoxGeometry(500, 0.1, 500);
-  const floorMat = new THREE.MeshLambertMaterial({
-    color: 0x1ea112,
-  });
-  const floor = new THREE.Mesh(floorGeo, floorMat);
-  floor.position.set(0.0, -6, 0.0);
-  scene.add(floor);
+const gridHelper = new THREE.GridHelper( 300, 80 ); // size, divisions
+scene.add( gridHelper );
 
-//   // create walls
-// // Wall dimensions
-// const wallWidth = 400;
-// const wallHeight = 200;
+// Dimensions based on your grid size (500)
+const GRID_SIZE = 300;
+const WALL_HEIGHT = 200; // Adjust height as needed
+const WALL_THICKNESS = 1;
 
-// // Create walls and colliders
-// const walls = [];
-// for (let i = 0; i < 4; i++) {
-//   const angle = Math.PI * i / 2; // 0, PI/2, PI, 3*PI/2 for each wall
-//   const x = 200 * Math.cos(angle);
-//   const z = 200 * Math.sin(angle);
+// Create four walls around the grid
+// For walls, we'll use cuboid colliders rotated appropriately
 
-//   // Create a Rigid Body
-//   const wallRigidBodyDesc = RAPIER.RigidBodyDesc().kinem 
-//       .setTranslation(x, wallHeight / 2, z); 
+// Front wall (Z = GRID_SIZE/2)
+let frontWallDesc = RAPIER.ColliderDesc.cuboid(GRID_SIZE/2, WALL_HEIGHT, WALL_THICKNESS)
+    .setTranslation(0.0, WALL_HEIGHT, GRID_SIZE/2);
+world.createCollider(frontWallDesc);
 
-//   // Rotate the Rigid Body
-//   wallRigidBodyDesc.setRotation(new THREE.Quaternion(0, angle + Math.PI / 2, 0)); 
+// Back wall (Z = -GRID_SIZE/2)
+let backWallDesc = RAPIER.ColliderDesc.cuboid(GRID_SIZE/2, WALL_HEIGHT, WALL_THICKNESS)
+    .setTranslation(0.0, WALL_HEIGHT, -GRID_SIZE/2);
+world.createCollider(backWallDesc);
 
-//   const rigidBody = world.createRigidBody(wallRigidBodyDesc);
+// Left wall (X = -GRID_SIZE/2)
+let leftWallDesc = RAPIER.ColliderDesc.cuboid(WALL_THICKNESS, WALL_HEIGHT, GRID_SIZE/2)
+    .setTranslation(-GRID_SIZE/2, WALL_HEIGHT, 0.0);
+world.createCollider(leftWallDesc);
 
+// Right wall (X = GRID_SIZE/2)
+let rightWallDesc = RAPIER.ColliderDesc.cuboid(WALL_THICKNESS, WALL_HEIGHT, GRID_SIZE/2)
+    .setTranslation(GRID_SIZE/2, WALL_HEIGHT, 0.0);
+world.createCollider(rightWallDesc);
 
-//   // Create Rapier collider
-//   const wallColliderDesc = RAPIER.ColliderDesc.cuboid(wallWidth / 2, wallHeight / 2, 0.1)
-//     .setTranslation(x, wallHeight / 2, z);
-//   const wallCollider = world.createCollider(wallColliderDesc);
-
-//   // Create Three.js mesh
-//   const wallGeo = new THREE.BoxGeometry(wallWidth, wallHeight, 0.1);
-//   const wallMat = new THREE.MeshLambertMaterial({ color: 0x808080 }); 
-//   const wall = new THREE.Mesh(wallGeo, wallMat);
-//   wall.position.set(x, wallHeight / 2, z);
-//   wall.rotation.y = angle + Math.PI / 2; // Rotate walls to face inwards
-//   scene.add(wall);
-
-//   walls.push({ collider: wallCollider, mesh: wall }); 
-// }
 
   let missileParams = {
     rotation: {
@@ -104,37 +96,37 @@ async function main() {
     head: {
       size: 2.3,
       x: 0.0,
-      y: 15.0,
+      y: 20.0,
       z: 0.0,
     },
     body: {
       size: 5,
       x: 0.0,
-      y: 8.0,
+      y: 13.0,
       z: 0.0,
     },
     leftArm: {
       size: 1.6,
       x: -6.0,
-      y: 10.0,
+      y: 15.0,
       z: 0.0,
     },
     rightArm: {
       size: 1.6,
       x: 6.0,
-      y: 10.0,
+      y: 15.0,
       z: 0.0,
     },
     leftLeg: {
       size: 1.6,
       x: -4.0,
-      y: 3.0,
+      y: 8.0,
       z: 0.0,
     },
     rightLeg: {
       size: 1.6,
       x: 4.0,
-      y: 3.0,
+      y: 8.0,
       z: 0.0,
     }
   }
@@ -164,6 +156,7 @@ async function main() {
   }
 
   let eventQueue = new RAPIER.EventQueue(true);
+  
   function animate() {
     requestAnimationFrame(animate)
     world.step(eventQueue);
@@ -205,6 +198,15 @@ async function main() {
 
     }
     animate()
+
+    function handleWindowResize () {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+    window.addEventListener('resize', handleWindowResize, false);
+
+    
 
 
 }
