@@ -36,22 +36,26 @@ class WeaponManager {
                 displayName: 'Missile',
                 modelPath: './models/nuke.glb',
                 cost: 0,
-                params: {}
+                params: {
+                  launchVelocity: 400,
+
+                }
             },
-            baseballBat: {
-                class: Weapon,
-                displayName: 'Baseball Bat',
-                modelPath: './models/baseball.glb',
-                cost: 0,
-                params: {}
-            },
+
             anvil: {
                 class: Weapon,
                 displayName: 'Anvil',
                 modelPath: './models/anvil.glb',
-                cost: 800,
+                cost: 200,
                 params: {}
-            }
+            },
+            baseballBat: {
+              class: Weapon,
+              displayName: 'Baseball Bat',
+              modelPath: './models/baseball.glb',
+              cost: 1000,
+              params: {}
+          }
         }
 
         this.setupPane();
@@ -77,18 +81,24 @@ class WeaponManager {
             }
         )
 
-        this.tabs.pages[0].addBinding(this.fileParams, 'file', {
+        
+
+        this.skinsFolder = this.tabs.pages[1].addFolder({title: "Skins"})
+
+        this.skinsFolder.addBinding(this.fileParams, 'file', {
           view: 'file-input',
 					invalidFiletypeMessage: "We can't accept those filetypes! Only (.png, .jpeg)",
 					lineCount: 3,
 					filetypes: ['.png', '.jpeg'],
         })
 
-        this.reskin = this.tabs.pages[0].addButton({title: "Reskin"})
+        this.reskin = this.skinsFolder.addButton({title: "Reskin"})
 
         this.reskin.on('click', () => {
             this.reSkinAvatar();
         })
+
+        this.weaponsFolder = this.tabs.pages[1].addFolder({title: "Weapons"})
 
         // this.XBinding = this.tabs.pages[1].addButton({
         //   title: "Dirty X User Skin ($0)"
@@ -108,9 +118,6 @@ class WeaponManager {
 
         // })
 
-        this.uploadBinding = this.tabs.pages[1].addButton({
-          title: "Custom Skin ($100)"
-        })
 
 
 
@@ -128,7 +135,7 @@ class WeaponManager {
         
 
         Object.entries(this.weaponTypes).forEach(([weaponKey, weaponData]) => {
-              const button = this.tabs.pages[1].addButton({
+              const button = this.weaponsFolder.addButton({
                 title: `${weaponData.displayName} ($${weaponData.cost})`
               }).on('click', () => {
                 this.purchaseWeapon(weaponKey);
@@ -247,8 +254,8 @@ class WeaponManager {
       this.RAPIER,
       this.world,
       this.camera,
-      weaponConfig.modelPath,
       this.target,
+      weaponConfig.params
     );
 
     await this.currentWeapon.loadModel(weaponConfig.modelPath)

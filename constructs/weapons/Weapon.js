@@ -7,7 +7,7 @@ const sceneMiddle = new THREE.Vector3(0, 0, 0);
 
 
 class Weapon {
-    constructor(scene, RAPIER, world, camera, path, target) {
+    constructor(scene, RAPIER, world, camera, target, params) {
         this.model = null;
         this.scene = scene;
         this.RAPIER = RAPIER;
@@ -15,12 +15,13 @@ class Weapon {
         this.world = world;
         this.rigidBody = null;
         this.active = false;
-        this.cost = 0;
         this.rewardAmount = 99;
         this.isLaunched = false;
-        this.launchVelocity = 400;
+        this.launchVelocity = 100;
         this.mouse = new THREE.Vector3();
         this.target = target;
+
+        this.loadParams(params);
 
 
 
@@ -33,6 +34,14 @@ class Weapon {
         document.addEventListener('click', (event) => {
             this.launch();
         });
+
+    }
+
+    loadParams(params) {
+        this.rewardAmount = params?.rewardAmount || this.rewardAmount; 
+        this.launchVelocity = params?.launchVelocity || this.launchVelocity;
+
+        
 
     }
 
