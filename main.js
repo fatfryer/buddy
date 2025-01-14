@@ -234,9 +234,11 @@ async function main() {
         const avatar = avatarRigidBody.userData.instance;
 
 
-        // todo need to fill out the maanger collisions thing
-        missile.explode();
-        params.Money += missile.rewardAmount;
+        // todo need to fill out the maanger collisions
+        // missile.explode();
+        // params.Money += missile.rewardAmount;
+
+        manager.handleCollision();
 
     }
 

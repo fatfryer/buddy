@@ -45,7 +45,6 @@ class Weapon {
 
     launch(){
         if (this.active) {
-            console.log("LAUNCH THE ROCKETS")
             this.isLaunched = true;
 
             const missilePos = this.rigidBody.translation();

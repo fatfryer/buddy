@@ -22,7 +22,7 @@ class WeaponManager {
 
 
         this.unlockedWeapons = new Set([]);
-        this.money = 0;
+        this.money = {balance: 0};
         this.weaponTypes = {
             missile: {
                 class: Weapon,
@@ -63,7 +63,7 @@ class WeaponManager {
         })
 
         this.moneyBinding = this.pane.addBinding(
-            {balance: this.money},
+            this.money,
             'balance', {
                 readonly: true
             }
@@ -112,14 +112,14 @@ class WeaponManager {
     }
 
 
-  getUnlockedWeaponsOptions() {
-    return Object.fromEntries(
-      Array.from(this.unlockedWeapons).map(key => [
-        this.weaponTypes[key].displayName,
-        key
-      ])
-    );
-  }
+  // getUnlockedWeaponsOptions() {
+  //   return Object.fromEntries(
+  //     Array.from(this.unlockedWeapons).map(key => [
+  //       this.weaponTypes[key].displayName,
+  //       key
+  //     ])
+  //   );
+  // }
 
   switchWeapon(weaponType) {
     if (this.currentWeapon) {
@@ -143,10 +143,9 @@ class WeaponManager {
     purchaseWeapon(weaponKey) {
         const weapon = this.weaponTypes[weaponKey];
         // const weapon = this.weaponTypes[weapon];
-        if (this.money >= weapon.cost && !this.unlockedWeapons.has(weaponKey)) {
+        if (this.money.balance >= weapon.cost && !this.unlockedWeapons.has(weaponKey)) {
             console.log("purchase")
-            this.money -= weapon.cost;
-
+            this.money.balance -= weapon.cost;
 
 
             this.tabs.pages[0].addButton({
@@ -155,23 +154,8 @@ class WeaponManager {
               this.switchWeapon(weaponKey);
             });
         
-          
+        
             this.weaponButtonBindings[weaponKey].dispose();
-
-
-      //   this.deactivateBinding = this.pane.addButton({
-      //     title: 'Deactivate'
-      // });
-
-
-      // this.deactivateBinding.on('click', () => {
-      //     if (this.currentWeapon) {
-      //         this.currentWeapon.deactivate();
-      //     }
-      // })
-
-
-        //     // this.switchWeapon(weapon);
         }
     }
 
@@ -180,6 +164,11 @@ class WeaponManager {
         if (this.currentWeapon) {
             this.currentWeapon.setTarget(target);
         }
+    }
+
+    handleCollision() {
+      this.currentWeapon.explode();
+      this.money.balance += this.currentWeapon.rewardAmount;
     }
 
     update() {
