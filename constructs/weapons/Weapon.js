@@ -7,7 +7,7 @@ const sceneMiddle = new THREE.Vector3(0, 0, 0);
 
 
 class Weapon {
-    constructor(scene, RAPIER, world, camera) {
+    constructor(scene, RAPIER, world, camera, path, target) {
         this.model = null;
         this.scene = scene;
         this.RAPIER = RAPIER;
@@ -21,6 +21,14 @@ class Weapon {
         this.isLaunched = false;
         this.launchVelocity = 20;
         this.mouse = new THREE.Vector3();
+        this.target = target;
+
+        const loader = new GLTFLoader();
+    
+        loader.load(path, (gltf) => {
+            this.model = gltf.scene;
+            
+        });
         
 
         // // Setup event listeners
@@ -33,24 +41,6 @@ class Weapon {
             this.launch();
         });
 
-    }
-
-    setTarget(target){
-        this.target = target;
-    }
-
-    loadModel(path, loadParams){
-        const loader = new GLTFLoader();
-    
-        loader.load(path, (gltf) => {
-            this.model = gltf.scene;
-            // this.model.rotateY(-Math.PI/2);
-            // this.model.scale.set(5, 3, 5)
-            
-        });
-
-        
-        // this.model.visible = false;
     }
 
     launch(){

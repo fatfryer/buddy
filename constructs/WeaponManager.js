@@ -18,9 +18,10 @@ class WeaponManager {
         this.camera = camera;
         this.currentWeapon = null;
         this.target = target;
+        this.weaponButtonBindings = {};
 
 
-        this.unlockedWeapons = new Set(['missile']);
+        this.unlockedWeapons = new Set([]);
         this.money = 0;
         this.weaponTypes = {
             missile: {
@@ -34,7 +35,7 @@ class WeaponManager {
                 class: Weapon,
                 displayName: 'Baseball Bat',
                 modelPath: './models/baseball.glb',
-                cost: 400,
+                cost: 0,
                 params: {}
             },
             anvil: {
@@ -47,12 +48,14 @@ class WeaponManager {
         }
 
         this.setupPane();
+
+        // this.currentWeapon.activate();
     }
 
     setupPane() {
         this.pane = new Pane();
 
-        const tabs = this.pane.addTab({
+        this.tabs = this.pane.addTab({
             pages: [
                 {title: 'Loadout'},
                 {title: 'Shop'}
@@ -65,29 +68,46 @@ class WeaponManager {
                 readonly: true
             }
         )
-        this.weaponSelector = tabs.pages[0].addBinding(
-            {
-              weapon: Array.from(this.unlockedWeapons)[0]
-            },
-            'weapon',
-            {
-              options: this.getUnlockedWeaponsOptions(),
-              label: 'Select Weapon'
+
+        this.deactivateBinding = this.tabs.pages[0].addButton({
+            title: 'Deactivate'
+        });
+
+
+        this.deactivateBinding.on('click', () => {
+            if (this.currentWeapon) {
+                this.currentWeapon.deactivate();
             }
-          ).on('change', (ev) => {
-            this.switchWeapon(ev.value);
-          })
+        })
+
+        // this.weaponSelector = this.tabs.pages[0].addBinding(
+        //   {
+        //     weapon: 'hi'
+        //   },
+        //   'weapon',
+        //   {
+        //     options: this.getUnlockedWeaponsOptions(),
+        //     label: 'Select Weapon'
+        //   }
+        // ).on('change', (ev) => {
+        //   this.switchWeapon(ev.value);
+        // })
+
         
 
         Object.entries(this.weaponTypes).forEach(([weaponKey, weaponData]) => {
-            if (weaponKey !== 'missile') {  // Skip the free weapon
-              tabs.pages[1].addButton({
+              const button = this.tabs.pages[1].addButton({
                 title: `${weaponData.displayName} ($${weaponData.cost})`
               }).on('click', () => {
                 this.purchaseWeapon(weaponKey);
               });
-            }
+
+              this.weaponButtonBindings[weaponKey] = button;
           });
+
+        this.pane.containerElem_.addEventListener('click', (event) => {
+          event.stopPropagation();
+        });
 
     }
 
@@ -101,25 +121,24 @@ class WeaponManager {
     );
   }
 
-//   switchWeapon(weaponType) {
-//     if (this.currentWeapon) {
-//       this.currentWeapon.deactivate();
-//     }
+  switchWeapon(weaponType) {
+    if (this.currentWeapon) {
+      this.currentWeapon.deactivate();
+    }
     
-//     const weaponConfig = this.weaponTypes[weaponType];
-//     this.currentWeapon = new weaponConfig.class(
-//       this.scene,
-//       this.RAPIER,
-//       this.world,
-//       this.camera
-//     );
-    
-//     this.currentWeapon.loadModel(weaponConfig.modelPath, {
-//       rotation: { w: 0.1, x: 0.0, y: 0.0, z: 0.4 }
-//     });
+    const weaponConfig = this.weaponTypes[weaponType];
+    this.currentWeapon = new weaponConfig.class(
+      this.scene,
+      this.RAPIER,
+      this.world,
+      this.camera,
+      weaponConfig.modelPath,
+      this.target,
+    );
 
-//     this.currentWeapon.activate();
-//   }
+
+    this.currentWeapon.activate();
+  }
 
     purchaseWeapon(weaponKey) {
         const weapon = this.weaponTypes[weaponKey];
@@ -129,8 +148,27 @@ class WeaponManager {
             this.money -= weapon.cost;
 
 
-            this.unlockedWeapons.add(weaponKey);
 
+            this.tabs.pages[0].addButton({
+              title: weapon.displayName
+            }).on('click', () => {
+              this.switchWeapon(weaponKey);
+            });
+        
+          
+            this.weaponButtonBindings[weaponKey].dispose();
+
+
+      //   this.deactivateBinding = this.pane.addButton({
+      //     title: 'Deactivate'
+      // });
+
+
+      // this.deactivateBinding.on('click', () => {
+      //     if (this.currentWeapon) {
+      //         this.currentWeapon.deactivate();
+      //     }
+      // })
 
 
         //     // this.switchWeapon(weapon);
