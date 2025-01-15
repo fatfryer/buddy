@@ -161,12 +161,18 @@ class Weapon {
         let dir = pos.clone().sub(sceneMiddle).normalize();
         this.rigidBody.addForce(dir.multiplyScalar(-0.5), true);
         this.model.position.set(x, y, z);
+        
+
+        this.model.setRotationFromQuaternion(this.rigidBody.rotation());
+
     }
 
     update(){
+
         if (this.active){
             this.updateMeshAndCollider();
         }
+        
 
         if (!this.isLaunched && this.active) {
             const vector = new THREE.Vector3();
@@ -198,15 +204,16 @@ class Weapon {
 
             this.rigidBody.setRotation(quaternion, true);
 
-            // const modelQuaternion = quaternion.clone();
-            // const yRotation = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI/2);
-            // modelQuaternion.multiply(yRotation);
+
+            this.model.rotation.y = -Math.PI/2;
 
             this.model.quaternion.copy(quaternion);
 
 
 
         }
+
+
     }
 }
 
