@@ -20,6 +20,8 @@ class Weapon {
         this.launchVelocity = 100;
         this.mouse = new THREE.Vector3();
         this.target = target;
+        this.soundPath = null;
+        this.scale = null;
 
         this.loadParams(params);
 
@@ -40,6 +42,10 @@ class Weapon {
     loadParams(params) {
         this.rewardAmount = params?.rewardAmount || this.rewardAmount; 
         this.launchVelocity = params?.launchVelocity || this.launchVelocity;
+        if (params.soundPath) {
+            this.sound = new Audio(params.soundPath);
+        }
+        this.scale = params?.scale || this.scale;
 
         
 
@@ -50,6 +56,13 @@ class Weapon {
             const loader = new GLTFLoader();
             loader.load(path, (gltf) => {
                 this.model = gltf.scene;
+                // this.model.scale.set(4, 2, 4)
+                // console.log(this.scale)
+
+
+                if (this.scale) {
+                    this.model.scale.set(this.scale.x, this.scale.y, this.scale.z)
+                }
                 resolve(this.model);
             });
         });
@@ -76,7 +89,8 @@ class Weapon {
     }
 
     explode(){
-        console.log("explosion");
+        this.sound.currentTime = 0;
+        this.sound.play();
         this.deactivate();
         this.activate();
     }
@@ -177,6 +191,8 @@ class Weapon {
 
             const adjustment = new THREE.Quaternion();
             adjustment.setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI/2);
+
+
 
             quaternion.multiply(adjustment);
 

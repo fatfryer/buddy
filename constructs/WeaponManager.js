@@ -38,6 +38,8 @@ class WeaponManager {
                 cost: 0,
                 params: {
                   launchVelocity: 400,
+                  rewardAmount: 9,
+                  soundPath: './sounds/tnt.mp3'
 
                 }
             },
@@ -46,15 +48,29 @@ class WeaponManager {
                 class: Weapon,
                 displayName: 'Anvil',
                 modelPath: './models/anvil.glb',
-                cost: 200,
-                params: {}
+                cost: 100,
+                params: {
+                  launchVelocity: 100,
+                  rewardAmount: 99,
+                  soundPath: './sounds/anvil.mp3'
+
+                }
             },
             baseballBat: {
               class: Weapon,
               displayName: 'Baseball Bat',
               modelPath: './models/baseball.glb',
-              cost: 1000,
-              params: {}
+              cost: 0,
+              params: {
+                launchVelocity: 300,
+                rewardAmount: 199,
+                soundPath: './sounds/baseball.mp3',
+                scale: {
+                  x: 4,
+                  y: 2,
+                  z: 4
+                }
+              }
           }
         }
 
