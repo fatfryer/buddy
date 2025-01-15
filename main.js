@@ -140,20 +140,19 @@ world.createCollider(rightWallDesc);
 
   // debug stuff
 
-  const pointsGeo = new THREE.BufferGeometry();
-    const pointsMat = new THREE.PointsMaterial({
-      size:1,
-      vertexColors: true,
-    });
-    const points = new THREE.Points(pointsGeo, pointsMat);
-    scene.add(points);
+  // const pointsGeo = new THREE.BufferGeometry();
+  //   const pointsMat = new THREE.PointsMaterial({
+  //     size:1,
+  //     vertexColors: true,
+  //   });
+  //   const points = new THREE.Points(pointsGeo, pointsMat);
+  //   scene.add(points);
 
-  function renderDebugView(){
-    const {vertices, colors} = world.debugRender();
-    pointsGeo.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
-    pointsGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-
-  }
+  // function renderDebugView(){
+  //   const {vertices, colors} = world.debugRender();
+  //   pointsGeo.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+  //   pointsGeo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  // }
 
   let eventQueue = new RAPIER.EventQueue(true);
   
@@ -192,7 +191,7 @@ world.createCollider(rightWallDesc);
     ctrls.update();
 
     // add or remove for debug stuff
-    renderDebugView();
+    // renderDebugView();
   
     renderer.render(scene, camera);
 
