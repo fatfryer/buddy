@@ -22,6 +22,7 @@ class Weapon {
         this.target = target;
         this.soundPath = null;
         this.scale = null;
+        this. angVel = new THREE.Vector3(0, 0, 0)
 
         this.loadParams(params);
 
@@ -46,6 +47,7 @@ class Weapon {
             this.sound = new Audio(params.soundPath);
         }
         this.scale = params?.scale || this.scale;
+        this.angVel = params?.angVel || this.scale;
 
         
 
@@ -82,6 +84,9 @@ class Weapon {
 
             const linvel = direction.multiplyScalar(this.launchVelocity);
             this.rigidBody.setLinvel(linvel, true);
+
+            const angvel = new THREE.Vector3(this.angVel.x, this.angVel.y, this.angVel.z)
+            this.rigidBody.setAngvel(angvel)
         }
 
 

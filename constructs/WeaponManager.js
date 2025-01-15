@@ -69,6 +69,11 @@ class WeaponManager {
                   x: 4,
                   y: 2,
                   z: 4
+                },
+                angVel: {
+                  x: 0,
+                  y: 0,
+                  z: 50,
                 }
               }
           }
