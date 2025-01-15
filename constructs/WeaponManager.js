@@ -311,8 +311,11 @@ class WeaponManager {
     }
 
     handleCollision() {
+      if (this.currentWeapon.isLaunched){ 
+        this.money.balance += this.currentWeapon.rewardAmount;
+      }
       this.currentWeapon.explode();
-      this.money.balance += this.currentWeapon.rewardAmount;
+      
     }
 
     update() {
