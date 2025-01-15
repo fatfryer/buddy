@@ -60,7 +60,7 @@ class WeaponManager {
               class: Weapon,
               displayName: 'Baseball Bat',
               modelPath: '/models/baseball.glb',
-              cost: 0,
+              cost: 1000,
               params: {
                 launchVelocity: 250,
                 rewardAmount: 199,
