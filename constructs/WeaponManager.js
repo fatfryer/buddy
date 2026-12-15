@@ -34,12 +34,12 @@ class WeaponManager {
             missile: {
                 class: Weapon,
                 displayName: 'Missile',
-                modelPath: '/models/nuke.glb',
+                modelPath: `${import.meta.env.BASE_URL}models/nuke.glb`,
                 cost: 0,
                 params: {
                   launchVelocity: 300,
                   rewardAmount: 9,
-                  soundPath: '/sounds/tnt.mp3'
+                  soundPath: `${import.meta.env.BASE_URL}sounds/tnt.mp3`
 
                 }
             },
@@ -47,24 +47,24 @@ class WeaponManager {
             anvil: {
                 class: Weapon,
                 displayName: 'Anvil',
-                modelPath: '/models/anvil.glb',
+                modelPath: `${import.meta.env.BASE_URL}models/anvil.glb`,
                 cost: 100,
                 params: {
                   launchVelocity: 100,
                   rewardAmount: 99,
-                  soundPath: '/sounds/anvil.mp3'
+                  soundPath: `${import.meta.env.BASE_URL}sounds/anvil.mp3`
 
                 }
             },
             baseballBat: {
               class: Weapon,
               displayName: 'Baseball Bat',
-              modelPath: '/models/baseball.glb',
+              modelPath: `${import.meta.env.BASE_URL}models/baseball.glb`,
               cost: 1000,
               params: {
                 launchVelocity: 250,
                 rewardAmount: 199,
-                soundPath: '/sounds/baseball.mp3',
+                soundPath: `${import.meta.env.BASE_URL}sounds/baseball.mp3`,
                 scale: {
                   x: 4,
                   y: 2,

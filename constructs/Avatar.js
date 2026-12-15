@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import wazowskiTextureUrl from "../textures/wazowski.png";
 
 const sceneMiddle = new THREE.Vector3(0, 0, 0);
 const bodySize = 5;
@@ -191,10 +192,10 @@ async function getBall(RAPIER, world, bodySize, x, y, z, density = 0.1) {
     const geometry = new THREE.SphereGeometry(bodySize, 30, 15);
 
     const TextureLoader = new THREE.TextureLoader();
-    const texture = TextureLoader.load('./textures/wazowski.png');
+    const texture = TextureLoader.load(wazowskiTextureUrl);
     
     const material = new THREE.MeshPhongMaterial({
-        // map: texture,
+        map: texture,
         color: 0x44aa88
     })
     const mesh = new THREE.Mesh(geometry, material);
